@@ -17,7 +17,7 @@ interface SyrupType {
 }
 
 type BeverageType = {
-  id: string;
+  id?: string;
   name: string;
   temp: string;
   base: BaseBeverageType;

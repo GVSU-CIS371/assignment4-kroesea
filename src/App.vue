@@ -65,10 +65,16 @@
         </template>
       </li>
     </ul>
-    <input type="text" placeholder="Beverage Name" />
-    <button>🍺 Make Beverage</button>
+    <input v-model="beverageStore.currentName" type="text" placeholder="Beverage Name" />
+    <button @click="beverageStore.makeBeverage()">🍺 Make Beverage</button>
+
+    <div id="beverage-container" style="margin-top: 20px">
+      <label v-for="beverage in beverageStore.beverages" :key="beverage.id">
+        <input type="radio" name="saved" @click="beverageStore.showBeverage(beverage)" />
+        {{ beverage.name }}
+      </label>
+    </div>
   </div>
-  <div id="beverage-container" style="margin-top: 20px"></div>
 </template>
 
 <script setup lang="ts">
